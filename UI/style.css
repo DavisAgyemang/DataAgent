@@ -1,0 +1,282 @@
+/* GOV.UK Design System Core Theme */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* GOV.UK officially uses GDS Transport font, fallbacks are clean sans-serifs */
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background-color: #f3f2f1; /* Official background grey tint */
+    color: #0b0c0c; /* Official deep grey/black text color */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    max-height: 100vh; /* Prevents whole-page bouncing */
+    overflow: hidden;
+}
+
+/* Master Layout Grid */
+.app-container {
+    width: 100%;
+    max-width: 1200px; /* Gives your broad database columns room to sit cleanly */
+    height: 100vh;
+    max-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border-left: 1px solid #b1b4b6;
+    border-right: 1px solid #b1b4b6;
+}
+
+/* GOV.UK Crown/Header Banner styling */
+.chat-header {
+    background-color: #1d70b8; /* Official GOV.UK Blue Banner Color */
+    padding: 0.75rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ffffff;
+}
+
+.chat-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+/* Core Chat Area Container */
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0; /* Prevents container from stretching past viewport limitations */
+    overflow: hidden;
+}
+
+.engine-badge {
+    font-size: 0.85rem;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 0.25rem 0.5rem;
+    color: #ffffff;
+    font-weight: bold;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Chat Stream Frame */
+/* Chat Stream Frame */
+.message-stream {
+    flex: 1;
+    overflow-y: scroll; /* Forces vertical scrollbar capability */
+    overflow-x: hidden;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+/* Message Node Structuring */
+.message {
+    display: flex;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.user-message {
+    justify-content: flex-end;
+}
+
+/* GOV.UK panel style for user questions */
+.user-message .message-inner {
+    background-color: #f3f2f1;
+    padding: 1rem 1.5rem;
+    border-left: 10px solid #1d70b8; /* Left accent panel border */
+    max-width: 80%;
+    font-size: 1.15rem;
+}
+
+.assistant-message {
+    align-self: flex-start;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    background-color: #0b0c0c;
+    color: #ffffff;
+    border-radius: 0; /* Square/blocked aesthetic matches GOV.UK best */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.message-inner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.response-text {
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: #0b0c0c;
+}
+
+/* Code Display Block */
+.sql-block {
+    background-color: #f3f2f1;
+    border: 1px solid #b1b4b6;
+    color: #0b0c0c;
+    font-family: monospace, monospace;
+    font-size: 1rem;
+}
+
+.sql-header {
+    background-color: #1d70b8;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* secondary small border button styling */
+.copy-btn {
+    background: transparent;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    padding: 0.2rem 0.5rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.copy-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.sql-code {
+    padding: 1rem;
+    overflow-x: auto;
+    line-height: 1.4;
+    background-color: #ffffff;
+    border-top: 1px solid #b1b4b6;
+}
+
+/* SQL Execution Data Grid styling */
+.data-container {
+    border: 1px solid #b1b4b6;
+    background-color: #ffffff;
+}
+
+.data-header {
+    background-color: #0b0c0c;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 1rem;
+}
+
+.result-table th {
+    background-color: #ffffff;
+    color: #0b0c0c;
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid #0b0c0c; /* Heavy GOV.UK table header border */
+    white-space: nowrap;
+}
+
+.result-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #b1b4b6;
+    color: #0b0c0c;
+    white-space: nowrap;
+}
+
+.result-table tr:hover {
+    background-color: #f3f2f1;
+}
+
+/* Chat Input Area Controls */
+.input-container {
+    padding: 1.5rem 2rem 2.5rem 2rem;
+    background-color: #ffffff;
+    border-top: 1px solid #b1b4b6;
+}
+
+/* 1. This container is now relative so the button can anchor inside it */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 2. Added padding on the right/bottom so text doesn't type behind the button */
+.input-wrapper textarea {
+    width: 100%;
+    height: 90px;
+    border: 2px solid #0b0c0c;
+    padding: 0.7rem 5.5rem 2.5rem 0.7rem; /* Added heavy padding right/bottom */
+    font-family: inherit;
+    font-size: 1.1rem;
+    color: #0b0c0c;
+    outline: none;
+    resize: none;
+}
+
+.input-wrapper textarea:focus {
+    border: 3px solid #fd0; /* High contrast GOV.UK yellow focus ring */
+    box-shadow: 0 0 0 3px #0b0c0c;
+}
+
+/* 3. Button is now absolutely positioned inside the text area border hook */
+.send-btn {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background-color: #00703c; /* Official GOV.UK Button Green */
+    color: #ffffff;
+    border: none;
+    border-bottom: 3px solid #004022; /* 3D tactile button lip shadow */
+    padding: 0.4rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.05);
+    z-index: 2; /* Keeps button clickable on top of text input layer */
+}
+
+.send-btn:hover {
+    background-color: #005a30; /* Darker green hover state */
+}
+
+.send-btn:active {
+    border-bottom-width: 0;
+    transform: translateY(3px); /* Simulates physical button depression without altering box layouts */
+}
+
+.send-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}

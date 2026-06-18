@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text-to-SQL tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <main class="chat-area">
+
+            <header class="chat-header">
+                <h2>Fetch (thought name sounded cool)</h2>
+                <span class="engine-badge">GPT-5.4-Mini Engine</span>
+            </header>
+
+            <div class="message-stream" id="messageStream">
+                </div>
+
+            <footer class="input-container">
+                <div class="input-wrapper">
+                    <textarea id="userInput" placeholder="Ask your database a question... (e.g., Total budget by department)"></textarea>
+                    <button class="send-btn" id="sendBtn" aria-label="Send prompt">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+<script src="app.js"></script>
+</body>
+</html>
