@@ -6,6 +6,10 @@ pip-tools
 pydantic-ai-slim[openai,google,groq]==1.59.0
 vanna[chromadb,openai]
 fastembed
+langchain
+langchain-azure-ai
+langchain-openai
+
 
 
 
@@ -16,6 +20,7 @@ uvicorn
 # Azure Vector Search & Core Identity
 azure-identity
 azure-search-documents
+azure-storage-blob
 
 # Core Data & Environment Tools
 python-dotenv
