@@ -8,7 +8,7 @@ def multi_chat_data_to_test():
         },
         {
             "id": "Turn 2",
-            "prompt": "Which of them are engineers?",
+            "prompt": "Which of them are in the engineering department?",
             # 💡 The LLM will now map this cleanly to department_id = 1 or the Engineering join!
             "expected_sql": "SELECT * FROM employees WHERE department_id = 1",
             "fail_message": "Context lost or filter misapplied! Data doesn't match the subset of engineers."
